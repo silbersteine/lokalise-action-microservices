@@ -1,6 +1,9 @@
-name: Demo push with tags
+name: Auto Push Lokalise
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "public/locales/en/*.json"
 
 jobs:
   build:
@@ -8,15 +11,15 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Push to Lokalise
-        uses: lokalise/lokalise-push-action@v5.4.2
+        uses: lokalise/lokalise-push-action@v4.1.0
         with:
           api_token: ${{ secrets.LOKALISE_API_TOKEN }}
-          project_id: 728044426499ab4e96ee46.18204254
+          project_id: 33807103696a8890a95ca6.27196069
           base_lang: en
           translations_path: |
             public/locales
@@ -25,10 +28,8 @@ jobs:
           rambo_mode: true
           additional_params: >
             {
-              "convert_placeholders": true,
+              "convert_placeholders": false,
               "hidden_from_contributors": true,
-              "tags": ["${{ github.event.repository.name }}"],
-              "tag_inserted_keys": true,
-              "tag_updated_keys": true,
-              "tag_skipped_keys": true
+              "cleanup_mode": true,
+              "tags": ["${{ github.event.repository.name }}", "${{ github.ref_name }}"]
             }

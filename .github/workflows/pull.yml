@@ -1,0 +1,41 @@
+name: Auto Pull translations from Lokalise
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Auto Push en>common.json to Lokalise"]
+    types:
+      - completed
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_branch || github.ref }}
+
+      - name: Pull from Lokalise
+        uses: lokalise/lokalise-pull-action@v4.5.0
+        with:
+          api_token: ${{ secrets.LOKALISE_API_TOKEN }}
+          project_id: ${{ vars.LOKALISE_NEXTJS_PROJECT_ID }}
+          base_lang: en
+          translations_path: |
+            public/locales
+          file_format: json
+          additional_params: >
+            {
+              "indentation": "2sp",
+              "include_tags": ["${{ github.event.repository.name }}", "${{ github.ref_name }}"]
+            }
+          pr_title: "Translations from Lokalise"
+          pr_body: "New translations"
+          git_commit_message: "updates to lokalise-hub"
+          pr_labels: lokalise
+                      
+             
