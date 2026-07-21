@@ -1,0 +1,12 @@
+{
+  "welcome_message": "Welcome to our application",
+  "login_button": "Log In",
+  "logout_button": "Log Out",
+  "signup_prompt": "Don't have an account? Sign up",
+  "email_placeholder": "Enter your email",
+  "password_placeholder": "Enter your password",
+  "forgot_password_link": "Forgot your password?",
+  "submit_button": "Submit",
+  "cancel_button": "Cancel",
+  "error_generic": "Something went wrong"
+}
