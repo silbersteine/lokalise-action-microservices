@@ -15,6 +15,10 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.workflow_run.head_branch || github.ref }}
 
+      # Pull only this MFE's keys (repo tag). Filename-prefix handling below is only
+      # required when push staged files under {repo}/...; if you use unique key
+      # namespaces across MFEs instead, use translations_path: public/locales only,
+      # drop post_process_command, and keep include_tags with the repo name.
       - name: Pull from Lokalise
         # v5+ stages only paths that still have git changes after post_process.
         # v4.5.0 blindly `git add`s every translations_path glob and fails once the
@@ -24,8 +28,8 @@ jobs:
           api_token: ${{ secrets.LOKALISE_API_TOKEN }}
           project_id: ${{ vars.LOKALISE_PROJECT_ID }}
           base_lang: en
-          # Prefixed path: Lokalise filenames include the repo name (from push staging).
-          # Unprefixed path: where files live in this repo after post_process strips the prefix.
+          # Prefixed path: matches Lokalise filenames from push staging (for detect).
+          # Unprefixed path: real repo layout after post_process strips the prefix.
           translations_path: |
             public/locales
             ${{ github.event.repository.name }}/public/locales
@@ -36,6 +40,7 @@ jobs:
               "indentation": "2sp",
               "include_tags": ["${{ github.event.repository.name }}"]
             }
+          # Strip {repo}/ from downloaded paths before the PR is opened.
           post_process_command: |
             REPO="${{ github.event.repository.name }}"
             if [ -d "$REPO/public" ]; then

@@ -15,6 +15,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Prefix Lokalise filenames with the repo name so multiple MFEs can share one
+      # Lokalise project even when local paths (and key names) collide.
+      # Needed when keys are NOT uniquely namespaced across MFEs and file paths match.
+      # If every key name is already unique across MFEs, skip this step and point
+      # translations_path at public/locales — repo tags alone are enough to map repos.
+      # Note: do not set "filename" in additional_params; the action reads the local
+      # file from that field, so an override breaks the upload.
       - name: Stage translations under repo prefix
         run: |
           REPO="${{ github.event.repository.name }}"
@@ -27,6 +34,7 @@ jobs:
           api_token: ${{ secrets.LOKALISE_API_TOKEN }}
           project_id: ${{ vars.LOKALISE_PROJECT_ID }}
           base_lang: en
+          # Staged path → Lokalise filename becomes {repo}/public/locales/...
           translations_path: |
             ${{ github.event.repository.name }}/public/locales
           file_ext: |
