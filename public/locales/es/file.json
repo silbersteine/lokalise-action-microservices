@@ -1,0 +1,13 @@
+{
+  "cancel_button": "Cancelar",
+  "email_placeholder": "Introduce tu correo electrónico",
+  "error_generic": "Algo salió mal",
+  "forgot_password_link": "¿Olvidaste tu contraseña?",
+  "login_button": "Acceso",
+  "logout_button": "Finalizar la sesión",
+  "lokalise_test": "Localizar como Tesasdfasdft23",
+  "password_placeholder": "Introduce tu contraseña",
+  "signup_prompt": "¿No tienes cuenta? Regístrate",
+  "submit_button": "Entregar",
+  "welcome_message": "Bienvenido a nuestra aplicación"
+}

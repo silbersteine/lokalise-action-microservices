@@ -1,0 +1,13 @@
+{
+  "cancel_button": "Annuler",
+  "email_placeholder": "Saisissez votre adresse e-mail",
+  "error_generic": "Quelque chose a mal fonctionné.",
+  "forgot_password_link": "Mot de passe oublié ?",
+  "login_button": "Se connecter",
+  "logout_button": "Déconnexion",
+  "lokalise_test": "Lokalise asTesasdfasdft23",
+  "password_placeholder": "Saisissez votre mot de passe",
+  "signup_prompt": "Vous n'avez pas de compte ? Inscrivez-vous",
+  "submit_button": "Soumettre",
+  "welcome_message": "Bienvenue sur notre application"
+}
