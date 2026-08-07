@@ -2,10 +2,6 @@ name: Auto Pull translations from Lokalise
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Auto Push Lokalise"]
-    types:
-      - completed
 
 jobs:
   build:
@@ -28,6 +24,7 @@ jobs:
           # Prefixed path: Lokalise filenames include the repo name (from push staging).
           # Unprefixed path: where files live in this repo after post_process strips the prefix.
           translations_path: |
+            public/locales
             ${{ github.event.repository.name }}/public/locales
           file_format: json
           skip_include_tags: true
