@@ -8,5 +8,6 @@
   "forgot_password_link": "Forgot your password?",
   "submit_button": "Submit",
   "cancel_button": "Cancel",
-  "error_generic": "Something went wrongasdf"
+  "error_generic": "Something went wrongasdf",
+  "lokalise_test": "Lokalise Test"
 }
