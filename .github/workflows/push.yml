@@ -19,7 +19,7 @@ jobs:
         uses: lokalise/lokalise-push-action@v4.1.0
         with:
           api_token: ${{ secrets.LOKALISE_API_TOKEN }}
-          project_id: ${{ vars.LOKALISE_NEXTJS_PROJECT_ID }}
+          project_id: ${{ vars.LOKALISE_PROJECT_ID }}
           base_lang: en
           translations_path: |
             public/locales
