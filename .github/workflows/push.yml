@@ -15,6 +15,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Stage translations under repo prefix
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          mkdir -p "$REPO"
+          cp -a public "$REPO/"
+
       - name: Push to Lokalise
         uses: lokalise/lokalise-push-action@v4.1.0
         with:
