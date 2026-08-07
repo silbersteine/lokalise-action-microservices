@@ -3,7 +3,7 @@ name: Auto Pull translations from Lokalise
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Auto Push en>common.json to Lokalise"]
+    workflows: ["Auto Push Lokalise"]
     types:
       - completed
 
@@ -25,17 +25,26 @@ jobs:
           api_token: ${{ secrets.LOKALISE_API_TOKEN }}
           project_id: ${{ vars.LOKALISE_PROJECT_ID }}
           base_lang: en
+          # Prefixed path: Lokalise filenames include the repo name (from push staging).
+          # Unprefixed path: where files live in this repo after post_process strips the prefix.
           translations_path: |
-            public/locales
+            ${{ github.event.repository.name }}/public/locales
           file_format: json
+          skip_include_tags: true
           additional_params: >
             {
               "indentation": "2sp",
-              "include_tags": ["${{ github.event.repository.name }}", "${{ github.ref_name }}"]
+              "include_tags": ["${{ github.event.repository.name }}"]
             }
+          post_process_command: |
+            REPO="${{ github.event.repository.name }}"
+            if [ -d "$REPO/public" ]; then
+              mkdir -p public
+              cp -a "$REPO/public/." public/
+              rm -rf "$REPO"
+            fi
+          post_process_strict: true
           pr_title: "Translations from Lokalise"
           pr_body: "New translations"
           git_commit_message: "updates to lokalise-hub"
           pr_labels: lokalise
-                      
-             
