@@ -1,4 +1,4 @@
-# Lokalise GitHub Actions — multi-MFE demo
+# Lokalise GitHub Actions — multi-MFE setup
 
 Demo repository showing how multiple micro-frontends (MFEs) can sync translation files with a **single shared Lokalise project** using the official [lokalise-push-action](https://github.com/lokalise/lokalise-push-action) and [lokalise-pull-action](https://github.com/lokalise/lokalise-pull-action).
 
