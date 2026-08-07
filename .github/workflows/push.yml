@@ -28,7 +28,7 @@ jobs:
           project_id: ${{ vars.LOKALISE_PROJECT_ID }}
           base_lang: en
           translations_path: |
-            public/locales
+            ${{ github.event.repository.name }}/public/locales
           file_ext: |
             json
           rambo_mode: true
@@ -37,7 +37,5 @@ jobs:
               "convert_placeholders": false,
               "hidden_from_contributors": true,
               "cleanup_mode": true,
-              "tags": ["${{ github.event.repository.name }}", "${{ github.ref_name }}"],
-              "filename": "${{ github.event.repository.name }}/public/locales/en/file.json"
-
+              "tags": ["${{ github.event.repository.name }}", "${{ github.ref_name }}"]
             }
